@@ -1,0 +1,55 @@
+{
+    "intent": "generate_component_library",
+    "description": "生成一套小程序原生组件封装库（按钮、表单项、卡片、列表、dialog、nav）含主题化支持与文档示例",
+    "category": "组件开发",
+    "priority": 11,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "components_list"
+        ],
+        "properties": {
+            "components_list": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "组件列表",
+                "example": [
+                    "button",
+                    "card",
+                    "form-item",
+                    "list",
+                    "dialog",
+                    "nav-bar"
+                ]
+            },
+            "style_tokens": {
+                "type": "object",
+                "description": "主题 tokens"
+            },
+            "use_typescript": {
+                "type": "boolean",
+                "default": false
+            }
+        }
+    },
+    "example_prompt": "为项目生成组件库：{components_list}，主题 tokens={style_tokens}，TypeScript={use_typescript}。输出 components/*、docs/pages/*、usage_examples.md。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "intent": "generate_documentation_and_onboarding",
+    "description": "为小程序与后端生成用户文档、开发者 onboarding 指南、API 文档与运行手册",
+    "category": "文档",
+    "priority": 18,
+    "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+            "components_docs_needed": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "需要文档的组件列表"
+            },
+            "api_spec": {
+                "type": "object",
+                "description": "API 规范（OpenAPI）"
+            },
+            "run_commands": {
+                "type": "object",
+                "description": "运行命令配置"
+            }
+        }
+    },
+    "example_prompt": "为项目生成开发者入门与运行手册，包含 architecture 概览、如何在本地启动、常见问题与调试技巧。输出 files[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "expected_artifacts": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/DEV_SETUP.md",
+        "docs/API.md",
+        "docs/CONTRIBUTING.md"
+    ]
+}

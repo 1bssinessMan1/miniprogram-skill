@@ -1,0 +1,73 @@
+{
+    "intent": "init_miniapp_project",
+    "description": "初始化小程序项目骨架、目录结构、基础配置（app.json/app.wxss/app.js、project.config.json）、theme tokens",
+    "category": "项目初始化",
+    "priority": 1,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "project_name"
+        ],
+        "properties": {
+            "project_name": {
+                "type": "string",
+                "description": "项目名称"
+            },
+            "platform": {
+                "type": "enum",
+                "values": [
+                    "wechat",
+                    "alipay",
+                    "bytedance"
+                ],
+                "default": "wechat",
+                "description": "小程序平台"
+            },
+            "use_typescript": {
+                "type": "boolean",
+                "default": false,
+                "description": "是否使用 TypeScript"
+            },
+            "ui_theme": {
+                "type": "string",
+                "default": "default",
+                "description": "UI 主题名称"
+            }
+        }
+    },
+    "example_prompt": "为微信小程序项目 {project_name} 初始化项目骨架。平台={platform}，TypeScript={use_typescript}，UI 主题={ui_theme}。输出 files[] 包含 app.json, app.wxss, app.js/app.ts, pages/index/index.{wxml,wxss,js}, design-tokens.json, README.md。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string",
+                    "language": "string"
+                }
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "expected_artifacts": [
+        "app.json",
+        "app.wxss",
+        "app.js / app.ts",
+        "project.config.json",
+        "pages/index/index.wxml",
+        "pages/index/index.wxss",
+        "pages/index/index.js",
+        "pages/index/index.json",
+        "design-tokens.json",
+        "README.md"
+    ]
+}

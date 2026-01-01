@@ -1,0 +1,53 @@
+{
+    "intent": "generate_release_and_versioning_plan",
+    "description": "生成版本策略（SemVer/Calendar）、release notes 模板、灰度发布策略（体验版、多渠道发布）",
+    "category": "发布管理",
+    "priority": 19,
+    "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+            "versioning_strategy": {
+                "type": "enum",
+                "values": [
+                    "semver",
+                    "calendar",
+                    "custom"
+                ],
+                "default": "semver"
+            },
+            "release_channels": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "example": [
+                    "experience",
+                    "formal"
+                ]
+            },
+            "rollback_plan": {
+                "type": "string",
+                "description": "回滚流程描述"
+            }
+        }
+    },
+    "example_prompt": "生成发布与版本策略：{versioning_strategy}，渠道={release_channels}，回滚流程={rollback_plan}。输出 release_playbook.md 与 changelog 模板。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    }
+}

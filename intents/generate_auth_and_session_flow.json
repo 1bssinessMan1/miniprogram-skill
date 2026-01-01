@@ -1,0 +1,68 @@
+{
+    "intent": "generate_auth_and_session_flow",
+    "description": "生成微信登录 / session 管理 / JWT 的完整流程（小程序端 + Node 后端 + token 刷新）",
+    "category": "认证授权",
+    "priority": 9,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "auth_method"
+        ],
+        "properties": {
+            "auth_method": {
+                "type": "enum",
+                "values": [
+                    "wechat-code",
+                    "jwt",
+                    "custom"
+                ],
+                "default": "wechat-code"
+            },
+            "refresh_strategy": {
+                "type": "enum",
+                "values": [
+                    "auto-refresh",
+                    "manual",
+                    "sliding-window"
+                ],
+                "default": "auto-refresh"
+            },
+            "sensitive_fields": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "敏感字段列表（需加密）"
+            }
+        }
+    },
+    "example_prompt": "生成完整登录与会话管理流程：auth_method={auth_method}，包含小程序端获取 code、后端换取 session、token 生成/刷新、示例代码与安全注意事项。输出 diagrams + files[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "auth_flow_diagram": {
+                "type": "string",
+                "description": "认证流程图 (Mermaid)"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "expected_artifacts": [
+        "miniapp/utils/auth.js",
+        "miniapp/utils/request.js",
+        "server/controllers/auth.js",
+        "server/middlewares/jwt.js",
+        "docs/auth-flow.md"
+    ]
+}

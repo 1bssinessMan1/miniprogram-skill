@@ -1,0 +1,50 @@
+{
+    "intent": "generate_offline_data_and_sync_strategy",
+    "description": "针对小程序端实现离线数据存储与同步策略（本地缓存、冲突解决、队列重试）",
+    "category": "数据同步",
+    "priority": 8,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "sync_requirements"
+        ],
+        "properties": {
+            "sync_requirements": {
+                "type": "string",
+                "description": "同步需求描述"
+            },
+            "storage_option": {
+                "type": "enum",
+                "values": [
+                    "wx.setStorage",
+                    "localStorage",
+                    "indexeddb-equivalent"
+                ],
+                "default": "wx.setStorage"
+            }
+        }
+    },
+    "example_prompt": "设计并实现小程序端离线策略：{sync_requirements}，本地存储={storage_option}。生成同步流程图、关键代码片段（冲突解决策略）、测试用例。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string",
+                "description": "同步策略说明"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "sync_flow_diagram": {
+                "type": "string",
+                "description": "Mermaid 流程图"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    }
+}

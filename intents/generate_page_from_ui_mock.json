@@ -1,0 +1,57 @@
+{
+    "intent": "generate_page_from_ui_mock",
+    "description": "根据 UI mock (Figma URL / image / description) 生成可复用小程序页面代码，优先使用原生组件",
+    "category": "代码生成",
+    "priority": 3,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "target_page"
+        ],
+        "properties": {
+            "figma_url_or_screenshot": {
+                "type": "string",
+                "description": "Figma 链接或设计稿截图/描述"
+            },
+            "target_page": {
+                "type": "string",
+                "description": "目标页面路径 (如 pages/product/detail)"
+            },
+            "use_native_components": {
+                "type": "boolean",
+                "default": true,
+                "description": "优先使用原生组件"
+            },
+            "use_typescript": {
+                "type": "boolean",
+                "default": false
+            }
+        }
+    },
+    "example_prompt": "根据 Figma 链接 {figma_url_or_screenshot} 生成页面 {target_page} 的小程序实现，优先使用原生组件，输出 files[]（.wxml/.wxss/.js/.json），并给出替代使用自定义组件的建议。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string",
+                "description": "实现说明与替代方案"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "native_component_priority": {
+        "description": "原生组件优先级映射",
+        "rules": [
+            "原生组件 > WeUI Mini > 轻量第三方组件 > 自定义组件",
+            "提供组件替换建议与 trade-offs（性能/兼容性/开发成本）"
+        ]
+    }
+}

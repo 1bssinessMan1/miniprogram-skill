@@ -1,0 +1,53 @@
+{
+    "intent": "generate_performance_profile_and_optimizations",
+    "description": "基于页面结构与数据流给出性能分析建议（首屏时间、渲染优化、图片懒加载、资源合并、缓存策略）",
+    "category": "性能优化",
+    "priority": 13,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "pages_list"
+        ],
+        "properties": {
+            "pages_list": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "页面列表"
+            },
+            "api_payload_examples": {
+                "type": "object",
+                "description": "API 响应数据示例（用于分析数据量）"
+            },
+            "current_perf_metrics": {
+                "type": "object",
+                "description": "当前性能指标（可选）"
+            }
+        }
+    },
+    "example_prompt": "为页面 {pages_list} 生成性能分析与优化建议，包含代码级改进（示例补丁）、缓存策略、图片压缩与 lazy load 建议。输出 perf_report.md 与 patches[]。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "perf_report_markdown": {
+                "type": "string"
+            },
+            "patches": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "optimization_areas": [
+        "首屏优化：减少首屏网络请求",
+        "图片优化：WebP、CDN、lazy load",
+        "列表性能：virtual-list、分页加载",
+        "JS bundle：按页面拆分、terser 压缩"
+    ]
+}

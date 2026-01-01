@@ -1,0 +1,53 @@
+{
+    "intent": "ui_quality_and_consistency_check",
+    "description": "对小程序前端代码与样式进行质量审查，检查 UI 一致性、主题/spacing/typography、组件复用、性能反模式和可访问性建议",
+    "category": "质量检查",
+    "priority": 10,
+    "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+            "project_files": {
+                "type": "array",
+                "description": "项目文件列表（或 zip）"
+            },
+            "ui_theme_tokens": {
+                "type": "object",
+                "description": "UI 主题 tokens（用于一致性检查）"
+            },
+            "viewport_examples": {
+                "type": "array",
+                "description": "视口示例（用于响应式检查）"
+            }
+        }
+    },
+    "example_prompt": "对提供的项目文件执行 UI 质量审查，基于 ui_theme_tokens（如有）检查一致性，列出问题、优先级与具体修复补丁（代码片段或替换建议）。输出 report.md 与 patches[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "report_markdown": {
+                "type": "string",
+                "description": "审查报告"
+            },
+            "patches": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "patch_content": "string"
+                }
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "check_items": [
+        "主题一致性（颜色、字体、间距）",
+        "组件复用率",
+        "性能反模式（过多重绘、长列表未虚拟化）",
+        "可访问性（对比度、aria-like 建议、字体缩放）"
+    ]
+}

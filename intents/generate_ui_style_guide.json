@@ -1,0 +1,54 @@
+{
+    "intent": "generate_ui_style_guide",
+    "description": "生成 UI 主题（色彩、字体、间距、按钮样式、表单样式、动效规范）与 design tokens（JSON）",
+    "category": "UI 设计",
+    "priority": 2,
+    "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+            "ui_theme": {
+                "type": "string",
+                "default": "default",
+                "description": "UI 主题名称"
+            },
+            "brand_colors": {
+                "type": "object",
+                "description": "品牌色彩配置",
+                "example": {
+                    "primary": "#1890ff",
+                    "secondary": "#52c41a"
+                }
+            },
+            "base_font": {
+                "type": "string",
+                "default": "PingFang SC",
+                "description": "基础字体"
+            }
+        }
+    },
+    "example_prompt": "基于主题 {ui_theme} 和主色 {brand_colors} 生成微信小程序 UI 风格指南与 design-tokens.json。输出 markdown + files[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string",
+                "description": "UI 风格指南 Markdown"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "expected_artifacts": [
+        "design-tokens.json",
+        "docs/ui-style-guide.md",
+        "theme/variables.wxss"
+    ]
+}

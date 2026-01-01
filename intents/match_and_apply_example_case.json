@@ -1,0 +1,82 @@
+{
+    "intent": "match_and_apply_example_case",
+    "description": "从示例库匹配最相近的优质小程序前端案例并改写为目标项目代码（可选择直接拷贝、改造或仅参考）",
+    "category": "代码生成",
+    "priority": 4,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "feature_description"
+        ],
+        "properties": {
+            "feature_description": {
+                "type": "string",
+                "description": "功能特性描述"
+            },
+            "example_case_refs": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "示例库案例 ID 或 URL 列表"
+            },
+            "adapt_level": {
+                "type": "enum",
+                "values": [
+                    "copy",
+                    "adapt",
+                    "reference"
+                ],
+                "default": "adapt",
+                "description": "改写级别：直接拷贝|改造|仅参考"
+            },
+            "target_tech": {
+                "type": "enum",
+                "values": [
+                    "typescript",
+                    "javascript"
+                ],
+                "default": "javascript"
+            },
+            "use_native_components": {
+                "type": "boolean",
+                "default": true
+            }
+        }
+    },
+    "example_prompt": "为特性描述：{feature_description}，从示例库匹配最合适的案例（refs: {example_case_refs}），adapt_level={adapt_level}，目标语言={target_tech}，优先原生组件={use_native_components}。输出 files[]（改写后的页面/组件代码）、mapping.md（示例中哪些文件/逻辑被复用并如何改写）、licenses.md。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "mapping_markdown": {
+                "type": "string",
+                "description": "改写映射说明"
+            },
+            "license_notes": {
+                "type": "string",
+                "description": "许可证说明"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "matching_strategy": {
+        "description": "示例库匹配策略",
+        "rules": [
+            "语义检索 + 手工打分（相似度阈值）",
+            "返回 top3 并给出相似度分数",
+            "若低于阈值提示'仅参考'",
+            "明确标注来源与需保留的 license header"
+        ]
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "intent": "generate_api_integration_for_vue_admin",
+    "description": "生成与 Vue 管理后台对接的 API 规范、示例 Axios 调用、模拟数据与接口 mock（用于前端联调）",
+    "category": "API 集成",
+    "priority": 5,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "admin_pages"
+        ],
+        "properties": {
+            "admin_pages": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "Vue 管理后台页面列表"
+            },
+            "auth_scheme": {
+                "type": "enum",
+                "values": [
+                    "jwt",
+                    "session",
+                    "none"
+                ],
+                "default": "jwt"
+            },
+            "api_base_path": {
+                "type": "string",
+                "default": "/api/v1",
+                "description": "API 基础路径"
+            },
+            "responses_examples": {
+                "type": "object",
+                "description": "响应示例数据"
+            }
+        }
+    },
+    "example_prompt": "为 Vue 管理后台页面 {admin_pages} 生成 REST API 规范（OpenAPI）、示例 Axios 调用片段、mock server（json-server 或 msw）配置。auth={auth_scheme}，base={api_base_path}。输出 openapi.json, axios_examples.md, mock_files/.",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "openapi": {
+                "type": "object",
+                "description": "OpenAPI 3.0 规范"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "expected_artifacts": [
+        "openapi.json",
+        "axios_examples.md",
+        "mock_server/db.json",
+        "mock_server/routes.json"
+    ]
+}

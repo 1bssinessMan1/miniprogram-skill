@@ -1,0 +1,49 @@
+{
+    "intent": "generate_animation_and_interaction_snippets",
+    "description": "为常见交互（下拉刷新、列表滚动加载、卡片切换、弹窗过渡）生成高性能实现，优先使用微信原生 API",
+    "category": "动效交互",
+    "priority": 12,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "interaction_list"
+        ],
+        "properties": {
+            "interaction_list": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "交互列表",
+                "example": [
+                    "pull-refresh",
+                    "infinite-scroll",
+                    "card-swipe",
+                    "modal-transition"
+                ]
+            },
+            "performance_constraints": {
+                "type": "object",
+                "description": "性能约束（帧率、渲染优化）"
+            }
+        }
+    },
+    "example_prompt": "生成以下交互的实现片段：{interaction_list}，满足性能约束 {performance_constraints}。输出 code_snippets.md 与 demo pages。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    }
+}

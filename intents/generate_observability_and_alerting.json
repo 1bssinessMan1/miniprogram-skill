@@ -1,0 +1,60 @@
+{
+    "intent": "generate_observability_and_alerting",
+    "description": "为小程序后端与管理后台生成日志/指标/追踪设计（Prometheus metrics、Grafana dashboard、告警规则）",
+    "category": "可观测性",
+    "priority": 20,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "services"
+        ],
+        "properties": {
+            "services": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "服务列表"
+            },
+            "key_metrics": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "example": [
+                    "latency",
+                    "error_rate",
+                    "throughput",
+                    "active_users"
+                ]
+            },
+            "alert_thresholds": {
+                "type": "object",
+                "description": "告警阈值配置"
+            }
+        }
+    },
+    "example_prompt": "为服务 {services} 定义关键指标与告警规则（阈值：{alert_thresholds}），并输出 Prometheus metrics 规范、Grafana dashboard JSON 与 alertmanager rules。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "expected_artifacts": [
+        "monitoring/prometheus_metrics.md",
+        "monitoring/grafana_dashboard.json",
+        "monitoring/alert_rules.yml"
+    ]
+}

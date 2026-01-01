@@ -1,0 +1,60 @@
+{
+    "intent": "run_code_quality_and_security_checks",
+    "description": "生成并应用代码质量与安全检查清单（ESLint/Prettier/StyleLint、Semgrep、dependency scan、secret scanning）",
+    "category": "质量安全",
+    "priority": 17,
+    "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+            "project_files": {
+                "type": "array",
+                "description": "项目文件列表"
+            },
+            "language": {
+                "type": "string",
+                "default": "javascript"
+            },
+            "preferred_linters": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "example": [
+                    "eslint",
+                    "prettier",
+                    "stylelint"
+                ]
+            },
+            "security_tools": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "example": [
+                    "semgrep",
+                    "snyk",
+                    "npm-audit"
+                ]
+            }
+        }
+    },
+    "example_prompt": "对项目执行代码质量与安全检查建议，语言={language}，linters={preferred_linters}，security_tools={security_tools}。输出 issues.md 与 patches[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "issues_markdown": {
+                "type": "string"
+            },
+            "patches": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    }
+}

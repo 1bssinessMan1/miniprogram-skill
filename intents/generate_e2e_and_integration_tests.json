@@ -1,0 +1,57 @@
+{
+    "intent": "generate_e2e_and_integration_tests",
+    "description": "生成小程序端与后端联调的测试脚本（miniprogram-simulate / automator / Cypress），并生成 CI 集成示例",
+    "category": "测试",
+    "priority": 14,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "test_scenarios"
+        ],
+        "properties": {
+            "test_scenarios": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "测试场景列表"
+            },
+            "tools": {
+                "type": "enum",
+                "values": [
+                    "simulator",
+                    "automator",
+                    "cypress"
+                ],
+                "default": "automator"
+            },
+            "ci_provider": {
+                "type": "enum",
+                "values": [
+                    "github-actions",
+                    "gitlab-ci",
+                    "jenkins"
+                ],
+                "default": "github-actions"
+            }
+        }
+    },
+    "example_prompt": "为以下场景 {test_scenarios} 生成 e2e 脚本（工具={tools}），并生成 GitHub Actions workflow 用于 CI。输出 test_files[] 与 .github/workflows/ci-e2e.yml。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    }
+}

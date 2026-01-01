@@ -1,0 +1,75 @@
+{
+    "intent": "generate_node_backend_stub",
+    "description": "生成 Node.js 后端骨架（Express/Koa/Nest 可选），包含路由、控制器、模型与数据库交互示例（MySQL / MongoDB / JSON file）",
+    "category": "后端开发",
+    "priority": 6,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "backend_framework"
+        ],
+        "properties": {
+            "backend_framework": {
+                "type": "enum",
+                "values": [
+                    "express",
+                    "koa",
+                    "nest"
+                ],
+                "default": "express",
+                "description": "后端框架"
+            },
+            "db": {
+                "type": "enum",
+                "values": [
+                    "mysql",
+                    "mongodb",
+                    "jsonfile"
+                ],
+                "default": "mysql",
+                "description": "数据库类型"
+            },
+            "auth": {
+                "type": "enum",
+                "values": [
+                    "jwt",
+                    "wechat-session",
+                    "none"
+                ],
+                "default": "jwt"
+            },
+            "endpoints_spec": {
+                "type": "object",
+                "description": "端点规范定义"
+            }
+        }
+    },
+    "example_prompt": "使用 {backend_framework} 生成后端示例项目，DB={db}，auth={auth}。根据 endpoints_spec 生成路由、控制器、models（包含 SQL 或 Mongoose schema）、示例数据、README 与 dockerfile。输出 files[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "expected_artifacts": [
+        "server/app.js",
+        "server/routes/index.js",
+        "server/controllers/",
+        "server/models/",
+        "server/config/database.js",
+        "Dockerfile",
+        "docker-compose.yml",
+        "README.md"
+    ]
+}

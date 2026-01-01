@@ -1,0 +1,61 @@
+{
+    "intent": "generate_ci_cd_and_deploy_instructions",
+    "description": "生成 CI/CD 配置（构建/测试/lint/上传体验版）与部署说明（微信开发者工具 CLI、云函数）",
+    "category": "DevOps",
+    "priority": 16,
+    "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+            "ci_provider": {
+                "type": "enum",
+                "values": [
+                    "github-actions",
+                    "gitlab-ci",
+                    "jenkins"
+                ],
+                "default": "github-actions"
+            },
+            "deploy_targets": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "部署目标",
+                "example": [
+                    "experience-version",
+                    "cloud-function",
+                    "production"
+                ]
+            },
+            "build_commands": {
+                "type": "object",
+                "description": "构建命令配置"
+            }
+        }
+    },
+    "example_prompt": "生成 {ci_provider} 的 CI/CD 配置，包含构建、测试、lint、上传微信体验版。deploy_targets={deploy_targets}。输出 .github/workflows/ci.yml、deploy scripts、secret setup 文档。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string",
+                "description": "部署说明"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "deployment_notes": [
+        "使用 GitHub Secrets 存储小程序上传凭证",
+        "微信开发者工具 CLI 上传体验版",
+        "环境分离：dev/staging/prod"
+    ]
+}

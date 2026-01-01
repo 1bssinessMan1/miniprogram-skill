@@ -1,0 +1,50 @@
+{
+    "intent": "generate_mock_server_and_seed_data",
+    "description": "生成用于前端联调的 mock server（json-server / express mock / msw）及种子数据",
+    "category": "开发工具",
+    "priority": 15,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "endpoints_spec"
+        ],
+        "properties": {
+            "endpoints_spec": {
+                "type": "object",
+                "description": "端点规范"
+            },
+            "db_type": {
+                "type": "enum",
+                "values": [
+                    "mysql",
+                    "mongodb",
+                    "jsonfile"
+                ],
+                "default": "jsonfile"
+            },
+            "seed_count": {
+                "type": "integer",
+                "default": 10,
+                "description": "每个实体生成的种子数据条数"
+            }
+        }
+    },
+    "example_prompt": "为 endpoints_spec 生成 mock server，db={db_type}，seed_count={seed_count}。输出 mock_server/*、seed_data/*.json、run_instructions.md。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    }
+}

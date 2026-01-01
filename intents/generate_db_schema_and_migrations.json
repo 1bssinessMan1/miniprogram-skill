@@ -1,0 +1,63 @@
+{
+    "intent": "generate_db_schema_and_migrations",
+    "description": "生成 MySQL / MongoDB 模式、迁移脚本（Knex/TypeORM/mongoose migration）、示例数据与 ER 图",
+    "category": "数据库",
+    "priority": 7,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "entities_spec"
+        ],
+        "properties": {
+            "entities_spec": {
+                "type": "object",
+                "description": "实体定义 JSON"
+            },
+            "db_type": {
+                "type": "enum",
+                "values": [
+                    "mysql",
+                    "mongodb"
+                ],
+                "default": "mysql"
+            },
+            "migration_tool": {
+                "type": "enum",
+                "values": [
+                    "knex",
+                    "typeorm",
+                    "mongoose",
+                    "prisma"
+                ],
+                "default": "knex"
+            }
+        }
+    },
+    "example_prompt": "为实体定义 {entities_spec} 生成 {db_type} 模式与迁移脚本（使用 {migration_tool}），并输出 sample_data.json 与 er_diagram (Mermaid)。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "status": {
+                "type": "string"
+            },
+            "human_readable": {
+                "type": "string"
+            },
+            "artifacts": {
+                "type": "array"
+            },
+            "er_diagram_mermaid": {
+                "type": "string"
+            },
+            "metadata": {
+                "type": "object"
+            }
+        }
+    },
+    "expected_artifacts": [
+        "migrations/",
+        "seeds/",
+        "sample_data.json",
+        "docs/er-diagram.md"
+    ]
+}

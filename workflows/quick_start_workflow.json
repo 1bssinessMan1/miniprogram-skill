@@ -1,0 +1,103 @@
+{
+    "name": "quick_start_workflow",
+    "description": "快速启动工作流 - 从零开始搭建完整的小程序项目",
+    "version": "1.0.0",
+    "steps": [
+        {
+            "order": 1,
+            "intent": "init_miniapp_project",
+            "description": "初始化小程序项目骨架",
+            "required": true
+        },
+        {
+            "order": 2,
+            "intent": "generate_ui_style_guide",
+            "description": "生成 UI 主题与 design tokens",
+            "required": true
+        },
+        {
+            "order": 3,
+            "intent": "generate_page_from_ui_mock",
+            "description": "根据设计稿生成页面代码",
+            "required": false
+        },
+        {
+            "order": 4,
+            "intent": "generate_component_library",
+            "description": "生成组件库",
+            "required": false
+        },
+        {
+            "order": 5,
+            "intent": "generate_node_backend_stub",
+            "description": "生成 Node.js 后端骨架",
+            "required": true
+        },
+        {
+            "order": 6,
+            "intent": "generate_db_schema_and_migrations",
+            "description": "生成数据库模式与迁移",
+            "required": true
+        },
+        {
+            "order": 7,
+            "intent": "generate_api_integration_for_vue_admin",
+            "description": "生成 Vue 管理后台 API 对接",
+            "required": false
+        },
+        {
+            "order": 8,
+            "intent": "generate_mock_server_and_seed_data",
+            "description": "生成 Mock Server 与种子数据",
+            "required": true
+        },
+        {
+            "order": 9,
+            "intent": "generate_e2e_and_integration_tests",
+            "description": "生成 E2E 与集成测试",
+            "required": false
+        },
+        {
+            "order": 10,
+            "intent": "generate_ci_cd_and_deploy_instructions",
+            "description": "生成 CI/CD 与部署说明",
+            "required": true
+        },
+        {
+            "order": 11,
+            "intent": "generate_performance_profile_and_optimizations",
+            "description": "性能分析与优化",
+            "required": false
+        },
+        {
+            "order": 12,
+            "intent": "generate_observability_and_alerting",
+            "description": "监控与告警配置",
+            "required": false
+        },
+        {
+            "order": 13,
+            "intent": "run_code_quality_and_security_checks",
+            "description": "代码质量与安全检查",
+            "required": false
+        },
+        {
+            "order": 14,
+            "intent": "generate_release_and_versioning_plan",
+            "description": "发布与版本策略",
+            "required": false
+        },
+        {
+            "order": 15,
+            "intent": "generate_documentation_and_onboarding",
+            "description": "生成文档与开发者入门",
+            "required": true
+        }
+    ],
+    "execution_options": {
+        "allow_interrupt": true,
+        "dry_run": true,
+        "preview_mode": true,
+        "auto_write_files": false
+    }
+}

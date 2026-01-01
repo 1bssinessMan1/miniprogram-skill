@@ -1,0 +1,145 @@
+{
+    "name": "Miniprogram Skill",
+    "version": "1.0.0",
+    "description": "微信小程序开发 Intent 集合 - 从项目初始化到部署运维的完整工具集",
+    "author": "Your Name",
+    "license": "MIT",
+    "intents": [
+        "init_miniapp_project",
+        "generate_ui_style_guide",
+        "generate_page_from_ui_mock",
+        "match_and_apply_example_case",
+        "generate_api_integration_for_vue_admin",
+        "generate_node_backend_stub",
+        "generate_db_schema_and_migrations",
+        "generate_offline_data_and_sync_strategy",
+        "generate_auth_and_session_flow",
+        "ui_quality_and_consistency_check",
+        "generate_component_library",
+        "generate_animation_and_interaction_snippets",
+        "generate_performance_profile_and_optimizations",
+        "generate_e2e_and_integration_tests",
+        "generate_mock_server_and_seed_data",
+        "generate_ci_cd_and_deploy_instructions",
+        "run_code_quality_and_security_checks",
+        "generate_documentation_and_onboarding",
+        "generate_release_and_versioning_plan",
+        "generate_observability_and_alerting"
+    ],
+    "common_parameters": {
+        "project_type": {
+            "type": "enum",
+            "values": [
+                "miniapp",
+                "mp-alipay",
+                "mp-bytedance"
+            ],
+            "description": "小程序平台类型"
+        },
+        "ui_theme": {
+            "type": "string",
+            "description": "UI 主题名称",
+            "examples": [
+                "default",
+                "dark",
+                "brand-blue"
+            ]
+        },
+        "use_typescript": {
+            "type": "boolean",
+            "description": "是否使用 TypeScript",
+            "default": false
+        },
+        "state_management": {
+            "type": "enum",
+            "values": [
+                "mobx",
+                "redux",
+                "pinia",
+                "none"
+            ],
+            "description": "状态管理方案"
+        },
+        "db": {
+            "type": "enum",
+            "values": [
+                "mysql",
+                "mongodb",
+                "jsonfile"
+            ],
+            "description": "数据库类型"
+        },
+        "auth": {
+            "type": "enum",
+            "values": [
+                "jwt",
+                "wechat-session",
+                "none"
+            ],
+            "description": "认证方式"
+        },
+        "example_case_refs": {
+            "type": "array",
+            "items": "string",
+            "description": "示例库案例 ID 或 URL"
+        }
+    },
+    "output_standard": {
+        "status": "success | fail",
+        "human_readable": "markdown 格式的可读说明",
+        "artifacts": {
+            "description": "生成的文件列表",
+            "format": [
+                {
+                    "path": "文件路径",
+                    "content": "文件内容",
+                    "language": "文件语言 (wxml|wxss|js|ts|json|vue|md)",
+                    "executable": "是否可执行"
+                }
+            ]
+        },
+        "metadata": {
+            "estimated_time_min": "预估耗时(分钟)",
+            "tags": "标签数组",
+            "license_notes": "许可证说明"
+        }
+    },
+    "workflows": [
+        {
+            "name": "quick_start_workflow",
+            "description": "快速启动工作流：init -> scaffold -> backend -> integrate -> test -> deploy",
+            "steps": [
+                "init_miniapp_project",
+                "generate_ui_style_guide",
+                "generate_page_from_ui_mock",
+                "generate_component_library",
+                "generate_node_backend_stub",
+                "generate_db_schema_and_migrations",
+                "generate_api_integration_for_vue_admin",
+                "generate_mock_server_and_seed_data",
+                "generate_e2e_and_integration_tests",
+                "generate_ci_cd_and_deploy_instructions"
+            ]
+        },
+        {
+            "name": "design_to_code_workflow",
+            "description": "设计稿到代码工作流",
+            "steps": [
+                "generate_ui_style_guide",
+                "generate_page_from_ui_mock",
+                "generate_component_library",
+                "generate_animation_and_interaction_snippets"
+            ]
+        },
+        {
+            "name": "quality_assurance_workflow",
+            "description": "质量保障工作流",
+            "steps": [
+                "ui_quality_and_consistency_check",
+                "run_code_quality_and_security_checks",
+                "generate_performance_profile_and_optimizations",
+                "generate_e2e_and_integration_tests"
+            ]
+        }
+    ]
+}
